@@ -1592,3 +1592,97 @@ button {
   }
 }
 
+/* ============================================================
+   WARM SOFT GLOW — subtle hover highlight on card edges
+   ============================================================ */
+
+.glow-card {
+  transition: box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.glow-card:hover {
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.35), 0 0 48px rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+[data-theme="light"] .glow-card:hover {
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.25), 0 0 40px rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+/* ============================================================
+   WARM BACKGROUND LIGHTING — purely behind content, no UI clutter
+   ============================================================ */
+
+.bg-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: blob-drift 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 460px;
+  height: 460px;
+  background: #fbbf24; /* warm amber */
+  top: 10%;
+  left: -8%;
+  animation-duration: 22s;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  background: #f59e0b; /* deeper amber */
+  bottom: 15%;
+  right: -10%;
+  animation-duration: 16s;
+  animation-delay: 6s;
+}
+
+.blob-3 {
+  width: 320px;
+  height: 320px;
+  background: #fde047; /* light gold */
+  top: 45%;
+  left: 35%;
+  animation-duration: 24s;
+  animation-delay: 12s;
+  opacity: 0.18;
+}
+
+@keyframes blob-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(70px, -90px) scale(1.1);
+  }
+}
+
+/* Ambient canvas sits just above mesh blobs, below content */
+.ambient-canvas {
+  z-index: -2;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

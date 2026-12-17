@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
+import BackgroundAmbience from "./components/BackgroundAmbience";
 import {
   awards,
   competitions,
@@ -63,6 +64,14 @@ function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+
+      {/* Warm background ambience — behind all content */}
+      <div className="bg-mesh">
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
+      </div>
+      <BackgroundAmbience />
 
       {/* Mobile Nav Backdrop */}
       {menuOpen && (
@@ -310,7 +319,7 @@ function SidebarProfile() {
 function ExecutiveHero() {
   return (
     <div className="hero-box">
-      <div className="hero-badge-strip">
+      <div className="hero-badge-strip float-slow">
         <span className="hero-tag hero-tag-iisc">
           <i className="fa-solid fa-building-columns" aria-hidden="true" /> SPIRE Lab, IISc Intern
         </span>
@@ -431,7 +440,7 @@ function EvidenceHighlights() {
   return (
     <div className="highlights-grid">
       {highlights.map((h, i) => (
-        <a key={h.title} href={h.link} className="highlight-card">
+        <a key={h.title} href={h.link} className="highlight-card glow-card">
           <div className="highlight-num">0{i + 1}</div>
           <div className="highlight-content">
             <span className="highlight-badge">{h.badge}</span>
@@ -450,7 +459,7 @@ function PublicationsList() {
   return (
     <div className="publications-list">
       {publications.map((pub) => (
-        <article key={pub.title} className="pub-card">
+        <article key={pub.title} className="pub-card glow-card">
           <div className="pub-header">
             <span className="pub-venue">{pub.venue} &bull; {pub.year}</span>
             {pub.metricsBadge && <span className="pub-metrics-badge">{pub.metricsBadge}</span>}
@@ -482,7 +491,7 @@ function ProjectsList() {
   return (
     <div className="projects-grid">
       {projects.map((proj) => (
-        <article key={proj.title} className="project-card">
+        <article key={proj.title} className="project-card glow-card">
           <div className="project-head">
             <div>
               <span className="project-category">{proj.category}</span>
@@ -536,7 +545,7 @@ function ExperienceTimeline() {
   return (
     <div className="timeline-container">
       {experience.map((exp, idx) => (
-        <div key={`${exp.title}-${idx}`} className={`timeline-card ${exp.featured ? "timeline-featured" : ""}`}>
+        <div key={`${exp.title}-${idx}`} className={`timeline-card ${exp.featured ? "timeline-featured" : ""} glow-card`}>
           <div className="timeline-badge-column">
             <span className="timeline-year">{exp.period}</span>
             {exp.featured && <span className="timeline-flag">Primary Role</span>}
@@ -564,7 +573,7 @@ function LeadershipList() {
   return (
     <div className="leadership-list">
       {leadership.map((item) => (
-        <article key={item.organization} className="leadership-card">
+        <article key={item.organization} className="leadership-card glow-card">
           <div className="leadership-head">
             <div>
               <h3>{item.role}</h3>

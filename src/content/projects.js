@@ -81,5 +81,22 @@ export const projects = [
     metrics: "Best Project Award | 70/70 Internal Score",
     tags: ["Structured Innovation", "Product Design", "Game Mechanics", "Upcycling", "Design Thinking", "Cohort Winner"],
     links: []
+  },
+  {
+    title: "Rudra — Model-Family-Aware ML Data Preprocessing",
+    status: "Completed",
+    category: "ML Systems & Data Preprocessing",
+    summary:
+      "A Python + Streamlit ML preprocessing tool that applies model-family-aware data cleaning pipelines (imputation, encoding, outlier clipping, scaling) for tree, distance, and regression workflows. Built as a Semester 4 team project with a reusable rudra package (pandas/NumPy/scikit-learn), an interactive CSV preprocessing UI, and pytest/Docker/GitHub Actions scaffolding.",
+    architecture: [
+      "Model-family-specific preprocessing orchestrators for tree-based, distance-based, and regression-based ML workflows",
+      "fit()/transform() preprocessing package with stored fitted state for reuse on unseen data",
+      "Streamlit web interface for CSV upload, preprocessing configuration, processing-log display, and cleaned-data download",
+      "pytest unit tests, Docker/Docker Compose setup, GitHub Actions CI/CD workflows, and VS Code Dev Container"
+    ],
+    tags: ["Python", "scikit-learn", "pandas", "Streamlit", "Data Preprocessing", "Docker", "pytest", "ML Systems"],
+    links: [
+      { label: "Code Repository", href: "https://github.com/bruhat15/Rudra" }
+    ]
   }
 ];
